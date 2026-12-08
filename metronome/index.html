@@ -1,1 +1,84 @@
-
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-NNLTJRF5');</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="テンポ、拍子、リズムを調整できるメトロノーム。">
+<title>METRONOME</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script defer src="digits.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NNLTJRF5"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<header><h1>METRONOME</h1></header>
+<main>
+  <section class="tempo" aria-labelledby="tempo-label">
+    <div class="tempo-heading"><h2 id="tempo-label">TEMPO</h2><span>BPM</span></div>
+    <div class="tempo-face">
+      <div class="readout">
+        <button id="bpm-display" type="button" aria-label="120 BPM、クリックして編集"></button>
+        <input id="bpm-input" type="number" min="20" max="300" step="1" inputmode="numeric" aria-label="BPMを入力" hidden>
+      </div>
+      <div class="stepper">
+        <button type="button" data-step="1" aria-label="BPMを1上げる">+</button>
+        <button type="button" data-step="-1" aria-label="BPMを1下げる">−</button>
+      </div>
+    </div>
+    <div class="tempo-controls">
+      <label class="tempo-range">
+        <span>20</span><input id="tempo-range" type="range" min="20" max="300" value="120" aria-label="テンポ"><span>300</span>
+      </label>
+      <button id="tap" type="button">TAP TEMPO</button>
+    </div>
+  </section>
+  <div class="settings">
+    <section aria-labelledby="beat-label">
+      <h2 id="beat-label">BEAT</h2>
+      <div id="meters" class="meter-grid" role="group" aria-labelledby="beat-label">
+        <button type="button" data-meter="2/4" aria-pressed="false">2/4</button>
+        <button type="button" data-meter="3/4" aria-pressed="false">3/4</button>
+        <button type="button" data-meter="4/4" aria-pressed="true">4/4</button>
+        <button type="button" data-meter="5/4" aria-pressed="false">5/4</button>
+        <button type="button" data-meter="6/8" aria-pressed="false">6/8</button>
+        <button type="button" data-meter="7/8" aria-pressed="false">7/8</button>
+      </div>
+    </section>
+    <section aria-labelledby="pattern-label">
+      <h2 id="pattern-label">PATTERN</h2>
+      <div id="patterns" class="pattern-grid" role="group" aria-labelledby="pattern-label"></div>
+    </section>
+    <section class="accent" aria-labelledby="accent-label">
+      <h2 id="accent-label">ACCENT</h2>
+      <div id="accents" class="accent-options" role="group" aria-labelledby="accent-label">
+        <button type="button" data-accent="true" aria-pressed="true">ON</button>
+        <button type="button" data-accent="false" aria-pressed="false">OFF</button>
+      </div>
+    </section>
+  </div>
+  <div class="transport">
+    <div id="beats" class="beat-indicators" role="img" aria-label="拍インジケーター"></div>
+    <button id="play" type="button" aria-label="再生" aria-keyshortcuts="Space" aria-pressed="false">
+      <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path class="play-icon" d="M16 8 41 24 16 40Z"/><path class="stop-icon" d="M12 12H36V36H12Z"/></svg>
+    </button>
+    <span id="audio-status" role="status" hidden></span>
+  </div>
+  <div class="volume">
+    <label for="volume"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM15 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/></svg>VOLUME</label>
+    <input id="volume" type="range" min="0" max="100" value="70">
+  </div>
+</main>
+<footer><span>hakusen</span><a href="https://hakusenkinpan.github.io/policy/">プライバシーポリシー</a></footer>
+</body>
+</html>
