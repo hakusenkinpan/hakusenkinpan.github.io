@@ -166,6 +166,7 @@
         .cards li:nth-child(5) .icon { background: var(--orange); }
         .cards li:nth-child(6) .icon { background: var(--yellow-200); }
         .cards li:nth-child(7) .icon { background: var(--pink); }
+        .cards li:nth-child(8) .icon { background: var(--blue); }
 
         .card-copy {
             min-width: 0;
