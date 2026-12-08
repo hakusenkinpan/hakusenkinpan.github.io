@@ -45,6 +45,7 @@ main {
 #tap:active { background: var(--ink); color: var(--paper); }
 .settings { grid-area: settings; border-left: 1px solid var(--ink); padding-left: clamp(19px, 3vw, 49px); display: grid; align-content: space-between; gap: 23px; }
 .settings h2 { margin-bottom: 11px; }
+.settings button { font-weight: 500; }
 .meter-grid, .pattern-grid { display: grid; gap: 5px; }
 .meter-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .meter-grid button { min-height: 44px; font-size: clamp(13px, 1.5vw, 22px); }
